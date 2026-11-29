@@ -1,0 +1,69 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Mit deinem Sync-Konto anmelden",
+        "description": "Nimm die E-Mail-Adresse und das Passwort der Synchronisation aus der Android-App (dieselbe Anmeldung wie in der Web-App unter shopping-app.net/lists). Das Passwort wird nur einmal zum Anmelden benutzt und nicht gespeichert. Jede synchronisierte Liste wird in Home Assistant zu einer To-do-Liste.",
+        "data": {
+          "email": "E-Mail",
+          "password": "Passwort"
+        },
+        "data_description": {
+          "email": "E-Mail-Adresse deines Sync-Kontos.",
+          "password": "Passwort deines Sync-Kontos."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Erneut anmelden",
+        "description": "Die Anmeldung für {email} gilt nicht mehr, zum Beispiel weil das Passwort geändert wurde. Bitte melde dich neu an.",
+        "data": {
+          "email": "E-Mail",
+          "password": "Passwort"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "E-Mail oder Passwort stimmt nicht.",
+      "cannot_connect": "Der Sync-Dienst ist nicht erreichbar. Prüfe die Internetverbindung von Home Assistant.",
+      "unknown": "Unerwarteter Fehler, Details stehen im Protokoll."
+    },
+    "abort": {
+      "already_configured": "Dieses Sync-Konto ist schon eingerichtet.",
+      "reauth_successful": "Erneut angemeldet.",
+      "wrong_account": "Das ist ein anderes Konto. Bitte melde dich mit dem Konto an, das hier eingerichtet ist."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Optionen",
+        "data": {
+          "count_up_existing": "Vorhandene Artikel hochzählen"
+        },
+        "data_description": {
+          "count_up_existing": "Wie in der App: Fügst du einen Artikel hinzu, der schon offen auf der Liste steht, erhöht sich seine Anzahl (1, 2, 3 …). Durchgestrichene Artikel werden immer wieder aktiv statt doppelt angelegt."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "list_not_found": {
+      "message": "Die Liste „{list}“ gibt es nicht mehr."
+    },
+    "item_not_found": {
+      "message": "Der Artikel steht nicht mehr auf der Liste „{list}“."
+    },
+    "name_exists": {
+      "message": "„{name}“ steht schon auf der Liste „{list}“."
+    },
+    "empty_name": {
+      "message": "Der Name darf nicht leer sein."
+    },
+    "auth_failed": {
+      "message": "Die Anmeldung gilt nicht mehr. Bitte melde dich neu an."
+    },
+    "write_failed": {
+      "message": "Die Änderung konnte nicht gespeichert werden: {error}"
+    }
+  }
+}

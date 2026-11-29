@@ -1,0 +1,69 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Sign in with your sync account",
+        "description": "Use the e-mail address and password of the synchronization in the Android app (the same login as the web app at shopping-app.net/lists). The password is only used to sign in once and is not stored. Every synced list becomes a to-do list in Home Assistant.",
+        "data": {
+          "email": "E-mail",
+          "password": "Password"
+        },
+        "data_description": {
+          "email": "E-mail address of your sync account.",
+          "password": "Password of your sync account."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Sign in again",
+        "description": "The login for {email} is no longer valid, for example because the password was changed. Please sign in again.",
+        "data": {
+          "email": "E-mail",
+          "password": "Password"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "E-mail or password is wrong.",
+      "cannot_connect": "The sync service could not be reached. Check the internet connection of Home Assistant.",
+      "unknown": "Unexpected error, see the log for details."
+    },
+    "abort": {
+      "already_configured": "This sync account is already set up.",
+      "reauth_successful": "Signed in again.",
+      "wrong_account": "This is a different account. Please sign in with the account that was set up here."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Options",
+        "data": {
+          "count_up_existing": "Count up items that are already on the list"
+        },
+        "data_description": {
+          "count_up_existing": "Like the app: adding an item that is already open on the list raises its quantity (1, 2, 3 …). Crossed-off items are always made active again instead of being added twice."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "list_not_found": {
+      "message": "The list \"{list}\" no longer exists."
+    },
+    "item_not_found": {
+      "message": "The item is no longer on the list \"{list}\"."
+    },
+    "name_exists": {
+      "message": "\"{name}\" is already on the list \"{list}\"."
+    },
+    "empty_name": {
+      "message": "The name must not be empty."
+    },
+    "auth_failed": {
+      "message": "The login is no longer valid. Please sign in again."
+    },
+    "write_failed": {
+      "message": "The change could not be saved: {error}"
+    }
+  }
+}
