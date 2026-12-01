@@ -20,7 +20,6 @@ jobs:
       - uses: hacs/action@main
         with:
           category: integration
-          ignore: brands  # logo in home-assistant/brands follows with the HACS default listing
 
   tests:
     runs-on: ubuntu-latest
