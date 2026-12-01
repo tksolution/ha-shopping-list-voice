@@ -5,7 +5,7 @@ from __future__ import annotations
 from unittest.mock import AsyncMock, patch
 
 import pytest
-from homeassistant.exceptions import HomeAssistantError
+from homeassistant.exceptions import HomeAssistantError, ServiceValidationError
 
 from custom_components.shopping_list_voice.api.stream import SseEvent
 
@@ -92,6 +92,26 @@ async def test_rename_to_existing_name_fails(hass, setup_integration, server) ->
     with pytest.raises(HomeAssistantError):
         await call(hass, "update_item", {"item": "Brot", "rename": "äpfel"})
     assert names(server) == ["Brot", "#Obst", "Äpfel", "Bananen+"]
+
+
+async def test_edit_dialog_sends_description_back(hass, setup_integration, server) -> None:
+    """The edit dialog always sends the description; unchanged, it must not block renaming or ticking off."""
+    await call(hass, "update_item", {"item": "Äpfel", "rename": "Birnen", "description": "2 kg · €1.99 · Obst"})
+    assert names(server) == ["Brot", "#Obst", "Birnen", "Bananen+"]
+    await call(hass, "update_item", {"item": "Brot", "rename": "Brötchen", "status": "completed", "description": None})
+    assert names(server) == ["Brötchen+", "#Obst", "Birnen", "Bananen+"]
+
+
+async def test_changed_description_is_rejected(hass, setup_integration, server) -> None:
+    writes = server.writes
+    with pytest.raises(ServiceValidationError):
+        await call(hass, "update_item", {"item": "Äpfel", "rename": "Birnen", "description": "3 kg"})
+    with pytest.raises(ServiceValidationError):
+        await call(hass, "update_item", {"item": "Äpfel", "description": None})
+    with pytest.raises(ServiceValidationError):
+        await call(hass, "add_item", {"item": "Kaffee", "description": "500 g"})
+    assert names(server) == ["Brot", "#Obst", "Äpfel", "Bananen+"]
+    assert server.writes == writes, "nothing is written"
 
 
 async def test_stream_updates_lists_and_entities(hass, setup_integration, server) -> None:

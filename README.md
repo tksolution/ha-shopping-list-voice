@@ -49,7 +49,7 @@ login token, not the password. If you change the password later, Home Assistant 
 |---|---|
 | Item | To-do item |
 | Crossed off | Completed |
-| Quantity, unit, price, category | Shown as description, e.g. `2 kg · 1,99 € · Fruit` |
+| Quantity, unit, price, category | Shown as description, e.g. `2 kg · 1,99 € · Fruit` (read-only, change them in the app) |
 | Category headers | Not shown as items (Home Assistant has no groups) |
 | New item from Home Assistant | Added at the top of the list, without category (like the web app) |
 

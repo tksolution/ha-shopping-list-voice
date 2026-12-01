@@ -64,6 +64,9 @@
     },
     "write_failed": {
       "message": "The change could not be saved: {error}"
+    },
+    "description_read_only": {
+      "message": "Quantity, price and category can only be changed in the app. Here you can rename the item and tick it off; please leave the description as it is."
     }
   }
 }

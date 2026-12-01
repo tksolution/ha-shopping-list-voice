@@ -9,7 +9,7 @@ from homeassistant.components.todo import (
     TodoListEntityFeature,
 )
 from homeassistant.core import HomeAssistant, callback
-from homeassistant.exceptions import HomeAssistantError
+from homeassistant.exceptions import HomeAssistantError, ServiceValidationError
 from homeassistant.helpers import device_registry as dr, entity_registry as er
 from homeassistant.helpers.device_registry import DeviceEntryType, DeviceInfo
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
@@ -65,6 +65,10 @@ class ShoppingListEntity(CoordinatorEntity[SyncCoordinator], TodoListEntity):
         TodoListEntityFeature.CREATE_TODO_ITEM
         | TodoListEntityFeature.UPDATE_TODO_ITEM
         | TodoListEntityFeature.DELETE_TODO_ITEM
+        # The edit dialog of Home Assistant always sends the description back. Without this feature Home Assistant
+        # rejects every save of an item that has one ("Entity does not support setting field: description").
+        # The description itself stays read-only, see async_update_todo_item.
+        | TodoListEntityFeature.SET_DESCRIPTION_ON_ITEM
     )
 
     def __init__(self, coordinator: SyncCoordinator, entry: ShoppingListVoiceConfigEntry, list_name: str) -> None:
@@ -133,6 +137,8 @@ class ShoppingListEntity(CoordinatorEntity[SyncCoordinator], TodoListEntity):
             raise HomeAssistantError(translation_domain=DOMAIN, translation_key="empty_name") from err
 
     async def async_create_todo_item(self, item: TodoItem) -> None:
+        if (item.description or "").strip():
+            raise ServiceValidationError(translation_domain=DOMAIN, translation_key="description_read_only")
         unit = default_unit(self.hass.config.language)
         count_up = self._count_up
         await self._modify(
@@ -141,6 +147,10 @@ class ShoppingListEntity(CoordinatorEntity[SyncCoordinator], TodoListEntity):
 
     async def async_update_todo_item(self, item: TodoItem) -> None:
         uid = item.uid or ""
+        current = next((i for i in self.todo_items or [] if i.uid == uid), None)
+        if current is not None and (item.description or "").strip() != (current.description or "").strip():
+            # Quantity, price and category are shown as description but cannot be written back from free text.
+            raise ServiceValidationError(translation_domain=DOMAIN, translation_key="description_read_only")
         done = None if item.status is None else item.status == TodoItemStatus.COMPLETED
         await self._modify(lambda items: model.update(items, uid, name=item.summary, done=done))
 

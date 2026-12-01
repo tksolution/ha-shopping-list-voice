@@ -64,6 +64,9 @@
     },
     "write_failed": {
       "message": "Die Änderung konnte nicht gespeichert werden: {error}"
+    },
+    "description_read_only": {
+      "message": "Menge, Preis und Kategorie lassen sich nur in der App ändern. Hier kannst du den Artikel umbenennen und abhaken, die Beschreibung bitte unverändert lassen."
     }
   }
 }
