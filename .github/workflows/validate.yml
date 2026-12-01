@@ -11,7 +11,7 @@ jobs:
   hassfest:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: home-assistant/actions/hassfest@master
 
   hacs:
@@ -29,10 +29,18 @@ jobs:
       matrix:
         python-version: ["3.13", "3.14"]
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: ${{ matrix.python-version }}
       - run: pip install -r requirements_test.txt
       - run: python -m unittest discover -s tests/unit
-      - run: pytest tests --ignore=tests/unit -v
+      - name: pytest
+        shell: bash
+        run: pytest tests --ignore=tests/unit -v 2>&1 | tee pytest.log
+      - name: Show pytest errors as annotation
+        if: failure()
+        shell: bash
+        run: |
+          msg=$(tail -n 80 pytest.log | sed -e 's/%/%25/g' -e 's/\r/%0D/g' | awk '{printf "%s%%0A", $0}')
+          echo "::error title=pytest (python ${{ matrix.python-version }})::${msg}"
